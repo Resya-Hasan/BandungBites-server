@@ -1,4 +1,3 @@
-
 const { verifyAccessToken } = require("../../src/utils/generateToken");
 const ApiError = require("../utils/ApiError");
 

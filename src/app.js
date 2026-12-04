@@ -20,6 +20,7 @@ app.get('/', (req, res) => {
 app.use('/api/v1/auth', require('./modules/auth/auth.routes'));
 app.use('/api/v1/category', require('./modules/category/category.routes'));
 app.use('/api/v1/menu', require('./modules/menu/menu.routes'));
+app.use('/api/v1/favorite', require('./modules/favorite/favorite.routes'));
 
 app.use(ErrorHandler)
 
