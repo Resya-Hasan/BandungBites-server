@@ -21,10 +21,10 @@ module.exports = class FavoriteController {
 
     static async addFavorite(req, res, next) {
         try {
-            const { menuId } = req.body;
+            const { menuItemId } = req.body;
             const userId = req.user._id;
 
-            const result = await FavoriteService.addFavorite(userId, menuId);
+            const result = await FavoriteService.addFavorite(userId, menuItemId);
             res.status(200).json(
                 new ApiResponse(
                     200,

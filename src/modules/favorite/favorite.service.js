@@ -11,8 +11,8 @@ const getFavorites = async (userId) => {
     return favorites;
 };
 
-const addFavorite = async (userId, menuId) => {
-    const existingFavorite = await Favorite.findOne({ user: userId, menuItem: menuId });
+const addFavorite = async (userId, menuItemId) => {
+    const existingFavorite = await Favorite.findOne({ user: userId, menuItem: menuItemId });
     if (existingFavorite) {
         await Favorite.findByIdAndDelete(existingFavorite._id);
 
@@ -22,7 +22,7 @@ const addFavorite = async (userId, menuId) => {
         };
     }
 
-    await Favorite.create({ user: userId, menuItem: menuId });
+    await Favorite.create({ user: userId, menuItem: menuItemId });
 
     return {
         message: 'Menu item added to favorites successfully',
