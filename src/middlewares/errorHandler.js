@@ -23,8 +23,8 @@ const ErrorHandler = (err, req, res, next) => {
         return res.status(error.statusCode).json(error.toJSON())
     }
 
-    console.log(err)
-
+    console.log(">>>>>>", err)
+    
     res.status(500).json(
         new ApiError(
             500,
