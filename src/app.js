@@ -22,7 +22,7 @@ app.use('/api/v1/category', require('./modules/category/category.routes'));
 app.use('/api/v1/menu', require('./modules/menu/menu.routes'));
 app.use('/api/v1/favorite', require('./modules/favorite/favorite.routes'));
 app.use('/api/v1/order', require('./modules/order/order.routes'));
-app.use('/api/v1/cart', require('./modules/cart/cart.route'));
+app.use('/api/v1/cart', require('./modules/cart/cart.routes'));
 
 app.use(ErrorHandler)
 
