@@ -1,5 +1,5 @@
 
-const { Cart } = require('./cart.model');
+const Cart = require('./cart.model');
 
 const addToCart = async (userId, items) => {
     let cart = await Cart.findOne({ userId });
@@ -24,4 +24,33 @@ const addToCart = async (userId, items) => {
     return await cart.save();
 };
 
-module.exports = { addToCart };
+const getCartByUserId = async (userId) => {
+    const cart = await Cart.findOne({ userId })
+        .populate('items.menuItemId', 'name_id name_en price imageUrl');
+
+    if (!cart) {
+        return { items: [] };
+    }
+
+    return cart;
+};
+
+const removeItemFromCart = async (userId, menuItemId) => {
+    const cart = await Cart.findOne({ userId });
+
+    if (!cart) {
+        throw new Error('Cart not found');
+    }
+
+    cart.items = cart.items.filter(
+        item => item.menuItemId.toString() !== menuItemId.toString()
+    );
+
+    return await cart.save();
+};
+
+module.exports = {
+    addToCart,
+    getCartByUserId,
+    removeItemFromCart
+};
