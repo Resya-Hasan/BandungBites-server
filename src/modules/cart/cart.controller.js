@@ -1,6 +1,6 @@
 const CartService = require('./cart.service');
 const ApiResponse = require('../../utils/ApiResponse');
-const { addToCartSchema } = require('./cart.validation');
+const { addToCartSchema, updateQuantitySchema, menuItemIdParamSchema } = require('./cart.validation');
 
 module.exports = class CartController {
     static async addToCart(req, res, next) {
@@ -8,12 +8,11 @@ module.exports = class CartController {
             const validateData = addToCartSchema.parse(req.body);
             const userId = req.user._id;
             const { items } = validateData;
-            const cart = await CartService.addToCart(userId, items);
+            await CartService.addToCart(userId, items);
             res.status(200).json(
                 new ApiResponse(
                     200,
                     'Items added to cart successfully',
-                    cart
                 ));
         } catch (err) {
             next(err)
@@ -58,10 +57,23 @@ module.exports = class CartController {
                 new ApiResponse(
                     200,
                     'Item removed from cart successfully',
-                    cart
                 ));
         } catch (err) {
             next(err)
+        }
+    }
+
+    static async updateQuantity(req, res, next) {
+        try {
+            const userId = req.user._id;
+            const { menuItemId } = menuItemIdParamSchema.parse(req.params);
+            const { quantity } = updateQuantitySchema.parse(req.body);
+            await CartService.updateItemQuantity(userId, menuItemId, quantity);
+            res.status(200).json(
+                new ApiResponse(200, 'Cart item quantity updated successfully')
+            );
+        } catch (err) {
+            next(err);
         }
     }
 }

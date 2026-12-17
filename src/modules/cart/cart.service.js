@@ -49,8 +49,29 @@ const removeItemFromCart = async (userId, menuItemId) => {
     return await cart.save();
 };
 
+const updateItemQuantity = async (userId, menuItemId, quantity) => {
+    const cart = await Cart.findOne({ userId });
+
+    if (!cart) {
+        throw new Error('Cart not found');
+    }
+
+    const item = cart.items.find(
+        i => i.menuItemId.toString() === menuItemId.toString()
+    );
+
+    if (!item) {
+        throw new Error('Item not found in cart');
+    }
+
+    item.quantity = quantity; // set, bukan increment
+
+    return await cart.save();
+};
+
 module.exports = {
     addToCart,
     getCartByUserId,
-    removeItemFromCart
+    removeItemFromCart,
+    updateItemQuantity
 };
