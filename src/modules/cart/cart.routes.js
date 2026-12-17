@@ -8,5 +8,6 @@ router.use(authenticationMiddleware);
 router.post('/', CartController.addToCart);
 router.get('/', CartController.getCart);
 router.delete('/:menuItemId', CartController.removeItem);
+router.put('/:menuItemId', CartController.updateQuantity);
 
 module.exports = router;
