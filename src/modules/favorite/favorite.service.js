@@ -3,8 +3,7 @@ const Favorite = require('./favorite.model');
 const getFavorites = async (userId) => {
     const favorites = await Favorite.find({ user: userId })
         .populate({
-            path: 'menuItem',
-            select: 'name_id name_en description_id description_en price imageUrl rating category'
+            path: 'menuItem'
         })
         .sort({ createdAt: -1 });
 
