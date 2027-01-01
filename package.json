@@ -21,6 +21,7 @@
   "homepage": "https://github.com/Resya-Hasan/BandungBites-server#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.12.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "crypto": "^1.0.1",
@@ -31,6 +32,7 @@
     "mongoose": "^9.7.3",
     "mongose": "^0.0.2-security",
     "morgan": "^1.11.0",
+    "multer": "^2.5.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
